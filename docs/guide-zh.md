@@ -47,17 +47,23 @@ cd my-cqu-thesis
 typst compile main.typ
 ```
 
-### 1.3 本地仓库直接试用
+### 1.3 本地仓库直接编译（上架前推荐）
 
-在本地开发或尚未上架 Typst Universe 时，可通过 `--package-path` 加载仓库：
+尚未上架 Typst Universe 或进行本地开发时，仓库根目录已提供开箱即用的 `examples/bachelor.typ`（本科）与 `examples/master.typ`（硕博）示例文件：
 
 ```bash
 git clone https://github.com/Yuke-learning/modern-cqu-thesis.git
 cd modern-cqu-thesis
-typst compile --package-path .. template/main.typ thesis.pdf
+
+# 本科论文（Windows 请将 font-set=mac 改为 font-set=windows）
+typst compile --root . --input font-set=mac examples/bachelor.typ thesis-bachelor.pdf
+
+# 硕士 / 博士论文与一键盲审版
+typst compile --root . --input font-set=mac examples/master.typ thesis-master.pdf
+typst compile --root . --input font-set=mac --input anonymous=true examples/master.typ thesis-master-blind.pdf
 ```
 
-> 也可以直接把本仓库放在本地包路径下的 `preview/modern-cqu-thesis/0.1.0` 目录，详见第 5 节。
+> 若希望直接本地编译引用 `@preview/modern-cqu-thesis:0.1.0` 的 `template/main.typ`，请先将本仓库软链接或复制到系统 `preview/modern-cqu-thesis/0.1.0/` 目录（详见第 5 节），随后直接运行 `typst compile --input font-set=mac template/main.typ thesis.pdf`。
 
 ---
 
@@ -80,7 +86,7 @@ typst compile --package-path .. template/main.typ thesis.pdf
 }
 ```
 
-> Windows 用户可将 `"font-set=mac"` 改为 `"font-set=windows"`；若使用本地开发仓库而非 Typst Universe 缓存，可补充 `"--package-path", ".."`（指向包含 `modern-cqu-thesis` 的父目录）。
+> Windows 用户可将 `"font-set=mac"` 改为 `"font-set=windows"`；若直接编译 `examples/bachelor.typ` 或 `examples/master.typ`，请额外加入 `"--root", "."`。若已通过第 5 节将仓库放入本地 `preview/modern-cqu-thesis/0.1.0/` 缓存，则无需任何额外路径参数即可打开 `template/main.typ`。
 
 ### 2.2 参考文献补全
 
@@ -94,8 +100,9 @@ typst compile --package-path .. template/main.typ thesis.pdf
 # 1. 标准编译（按系统自动回退字体）
 typst compile main.typ
 
-# 2. 导出盲审版本（通过 sys.inputs 覆盖，视模板接入方式而定）
+# 2. 导出盲审版本或单面电子版（template/main.typ 与 examples/*.typ 均内置支持）
 typst compile --input anonymous=true main.typ thesis-blind.pdf
+typst compile --input twoside=false main.typ thesis-oneside.pdf
 
 # 3. 零警告编译（匹配当前系统或 CI 纯开源 Fandol 字体）
 typst compile --input font-set=windows main.typ
@@ -292,13 +299,17 @@ typst compile --ppi 150 main.typ "preview-{p}.png"
 
 详见文献 #inline-cite(<key1>) 以及第 @sec:intro 章。
 
-// 4. 附录与脱敏成果清单
-#show: appendix
-= 补充实验数据 <app:data>
-
-#achievements[
-  + #anonymize[张三, 李四]. 基于 Typst 的自动排版研究[J]. 计算机科学, 2026.
-]
+// 4. 附录与脱敏成果清单（作为命名参数传入 thesis.with(...)，保证位于参考文献之后并受盲审控制）
+#show: thesis.with(
+  // ...其余元数据...
+  appendices: appendix[
+    = 补充实验数据 <app:data>
+    本附录中的图表与公式自动编号为图 A.1、表 A.1 与 (A.1)。
+  ],
+  achievements: achievements[
+    + #anonymize[张三, 李四]. 基于 Typst 的自动排版研究[J]. 计算机科学, 2026.
+  ],
+)
 ```
 
 ---

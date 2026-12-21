@@ -223,7 +223,7 @@ def check_excludes_and_collect_bundle(manifest: dict) -> list[Path]:
     if not any(r.startswith("src/") and r.endswith(".typ") for r in included_rel):
         fail("No src/*.typ files included in bundle")
 
-    for dev_prefix in ("tests/", "docs/", "scripts/", ".github/", ".git/", "build/"):
+    for dev_prefix in ("tests/", "docs/", "examples/", "scripts/", ".github/", ".git/", "build/"):
         leaked = [r for r in included_rel if r.startswith(dev_prefix)]
         if leaked:
             fail(f"Dev/CI files leaked past exclude globs: {leaked[:5]}")

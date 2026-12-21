@@ -37,15 +37,23 @@ cd my-cqu-thesis
 typst compile main.typ
 ```
 
-### 1.3 Compile Directly from a Local Clone
+### 1.3 Compile Directly from a Local Clone (Recommended Before Universe Listing)
 
-Before Typst Universe publication (or during template development), pass `--package-path` pointing to the parent directory containing `modern-cqu-thesis/`:
+Before Typst Universe publication (or during local development), compile the ready-to-run starters under `examples/` directly from the repository root:
 
 ```bash
 git clone https://github.com/Yuke-learning/modern-cqu-thesis.git
 cd modern-cqu-thesis
-typst compile --package-path .. template/main.typ thesis.pdf
+
+# Bachelor's thesis (use font-set=windows on Windows, font-set=fandol for pure open-source fonts)
+typst compile --root . --input font-set=mac examples/bachelor.typ thesis-bachelor.pdf
+
+# Master's / Doctoral thesis and blind-review output
+typst compile --root . --input font-set=mac examples/master.typ thesis-master.pdf
+typst compile --root . --input font-set=mac --input anonymous=true examples/master.typ thesis-master-blind.pdf
 ```
+
+> To compile `template/main.typ` directly locally via `@preview/modern-cqu-thesis:0.1.0`, symlink or copy this repository to `<PACKAGE_CACHE>/preview/modern-cqu-thesis/0.1.0/` as shown in Section 5, then run `typst compile --input font-set=mac template/main.typ thesis.pdf`.
 
 ---
 
@@ -68,7 +76,7 @@ Install the official **[Tinymist Typst](https://marketplace.visualstudio.com/ite
 }
 ```
 
-> Replace `"font-set=mac"` with `"font-set=windows"` or `"font-set=linux"` as appropriate. If loading from a local git clone, append `"--package-path", ".."`.
+> Replace `"font-set=mac"` with `"font-set=windows"` or `"font-set=linux"` as appropriate. When opening `examples/bachelor.typ` or `examples/master.typ`, include `"--root", "."`. Once symlinked into `<PACKAGE_CACHE>/preview/modern-cqu-thesis/0.1.0/` (Section 5), `template/main.typ` works with zero extra path flags.
 
 ### 2.2 Bibliography Autocomplete
 
@@ -82,8 +90,9 @@ Because `thesis(bibliography: bibliography("refs.bib"))` accepts native `std.bib
 # Standard build with automatic cross-platform font fallback
 typst compile main.typ
 
-# Blind-review output via sys.inputs (if wired in main.typ)
+# Blind-review or single-sided digital output (built into template/main.typ and examples/*.typ)
 typst compile --input anonymous=true main.typ thesis-blind.pdf
+typst compile --input twoside=false main.typ thesis-oneside.pdf
 
 # Zero-warning build using platform or pure open-source Fandol fonts
 typst compile --input font-set=windows main.typ
@@ -194,7 +203,7 @@ Cloud Linux containers on [typst.app](https://typst.app/) do not ship proprietar
 | `show-lot` | `bool` | `false` | Render List of Tables (and English `List of Tables` when `bilingual-caption` is `true`). |
 | `symbols` | `none \| content \| array` | `none` | Symbols/abbreviations content or `((sym, desc), ...)` pairs. |
 | `bibliography` | `none \| content` | `none` | Native `std.bibliography(...)` content. |
-| `appendices` | `none \| content` | `none` | Appendices wrapped via `#show: appendix`. |
+| `appendices` | `none \| content` | `none` | Appendices content passed to `thesis(...)` via `appendices: appendix[...]` (placed after Bibliography, auto-formatted as `附录 A` / `图 A.1` / `(A.1)`). |
 | `achievements` | `none \| content` | `none` | Graduate innovative achievements list. |
 | `show-achievements` | `auto \| bool` | `auto` | `auto` hides achievements when `anonymous: true`; set `true` with `anonymize(...)` to keep redacted achievements during blind review. |
 | `dataset` | `none \| dictionary \| content` | `none` | Graduate 23+1 field dataset (auto-fills shared metadata from `info`; omitted when `anonymous: true`). |
@@ -230,6 +239,38 @@ Unknown keys inside `info`, `fonts`, or `dataset` fail immediately with bilingua
 
 Passing a `dictionary` to `dataset` supports these exact 24 keys (auto-inheriting shared fields from `info` when omitted):
 `keywords`, `secret-level` (delayed maps to `"公开"`), `clc`, `degree-grantor` (`"重庆大学"`), `degree-grantor-code` (`"10611"`), `degree-category`, `degree-level`, `title`, `subtitle`, `language` (`"中文"`), `author`, `student-id`, `training-unit` (`"重庆大学"`), `training-unit-code` (`"10611"`), `major`, `research-field`, `study-years`, `degree-year`, `submit-date`, `total-pages` (`auto`), `supervisor`, `supervisor-title`, `chair`, and `electronic-format` (`"文本"`).
+
+### 6.5 Component Usage Examples
+
+```typst
+// 1. Breakable three-line table with bilingual caption
+#figure(
+  three-line-table(
+    columns: 3,
+    header: ([Method], [Accuracy], [Latency (ms)]),
+    [Baseline], [91.2%], [14.5],
+    [Proposed], [96.8%], [11.2],
+  ),
+  caption: bilingual-caption("不同方法性能对比", "Performance comparison of different methods"),
+) <tab:perf>
+
+// 2. Standalone quote block & inline citation
+#quote-block[Indented 4-character Kaiti standalone quotation block.]
+
+See Ref. #inline-cite(<key1>) and Chapter @sec:intro.
+
+// 3. Pass appendices & achievements as named arguments to thesis.with(...)
+#show: thesis.with(
+  // ...
+  appendices: appendix[
+    = Supplementary Experimental Data <app:data>
+    Figures and equations here automatically number as 图 A.1 and (A.1).
+  ],
+  achievements: achievements[
+    + #anonymize[Zhang San, Li Si]. Automated Typesetting Research[J]. Computer Science, 2026.
+  ],
+)
+```
 
 ---
 

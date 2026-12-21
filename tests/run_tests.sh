@@ -449,6 +449,86 @@ print("[REGRESSION OK] bib-csl bytes & whitespace-only keywords verified")
 PYEOF
 pass "regression:bib-csl bytes & whitespace-only keywords check"
 
+# 5.7 Regression: local starter examples + template/main.typ blind-review sys.inputs
+compile_ok "example:bachelor_normal" \
+  "$REPO_ROOT/examples/bachelor.typ" \
+  "$OUT_DIR/example_bachelor.pdf" \
+  "zero" \
+  "${ISOLATED_FANDOL_FLAGS[@]}" --input font-set=fandol
+
+compile_ok "example:bachelor_anon" \
+  "$REPO_ROOT/examples/bachelor.typ" \
+  "$OUT_DIR/example_bachelor_anon.pdf" \
+  "zero" \
+  "${ISOLATED_FANDOL_FLAGS[@]}" --input font-set=fandol --input anonymous=true
+
+compile_ok "example:master_normal" \
+  "$REPO_ROOT/examples/master.typ" \
+  "$OUT_DIR/example_master.pdf" \
+  "zero" \
+  "${ISOLATED_FANDOL_FLAGS[@]}" --input font-set=fandol
+
+compile_ok "example:master_anon" \
+  "$REPO_ROOT/examples/master.typ" \
+  "$OUT_DIR/example_master_anon.pdf" \
+  "zero" \
+  "${ISOLATED_FANDOL_FLAGS[@]}" --input font-set=fandol --input anonymous=true
+
+python3 - "$REPO_ROOT" "$OUT_DIR" "${ISOLATED_FANDOL_FLAGS[@]}" <<'PYEOF'
+import os, shutil, subprocess, sys, tempfile, tomllib
+from pathlib import Path
+
+repo_root = Path(sys.argv[1])
+out_dir = Path(sys.argv[2])
+font_flags = sys.argv[3:]
+
+# Verify examples blind-review redaction
+b_anon = subprocess.check_output(["pdftotext", str(out_dir / "example_bachelor_anon.pdf"), "-"], text=True)
+assert "***" in b_anon, "example_bachelor_anon.pdf missing '***' masking"
+for pii in ("张三", "20220001", "李四", "原创性声明", "致谢"):
+    assert pii not in b_anon, f"example_bachelor_anon.pdf leaked {pii!r}"
+
+m_anon = subprocess.check_output(["pdftotext", str(out_dir / "example_master_anon.pdf"), "-"], text=True)
+assert "***" in m_anon, "example_master_anon.pdf missing '***' masking"
+for pii in ("张明", "20230001", "李华", "王建国", "独创性声明", "致谢"):
+    assert pii not in m_anon, f"example_master_anon.pdf leaked {pii!r}"
+
+# Verify template/main.typ honors --input anonymous=true in isolated @preview package root
+manifest = tomllib.loads((repo_root / "typst.toml").read_text(encoding="utf-8"))
+pkg = manifest["package"]
+with tempfile.TemporaryDirectory(prefix="cqu_tpl_anon_") as tmp:
+    pkg_root = Path(tmp) / "packages"
+    pkg_dest = pkg_root / "preview" / pkg["name"] / pkg["version"]
+    pkg_dest.mkdir(parents=True, exist_ok=True)
+    for item in ("typst.toml", "LICENSE", "README.md", pkg["entrypoint"], "thumbnail.png"):
+        src = repo_root / item
+        if src.is_file():
+            shutil.copy2(src, pkg_dest / item)
+    for subdir in ("src", "assets"):
+        shutil.copytree(repo_root / subdir, pkg_dest / subdir)
+
+    tpl_pdf = out_dir / "template_anon.pdf"
+    cmd = [
+        "typst", "compile",
+        "--package-path", str(pkg_root),
+        *font_flags,
+        "--input", "font-set=fandol",
+        "--input", "anonymous=true",
+        str(repo_root / "template" / "main.typ"),
+        str(tpl_pdf),
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    assert res.returncode == 0, f"template/main.typ anonymous compile failed:\n{res.stderr}"
+    assert "warning:" not in res.stderr, f"template/main.typ anonymous emitted warnings:\n{res.stderr}"
+    t_anon = subprocess.check_output(["pdftotext", str(tpl_pdf), "-"], text=True)
+    assert "***" in t_anon, "template_anon.pdf missing '***' masking"
+    for pii in ("张明", "20230001", "李华", "王建国", "独创性声明", "致谢"):
+        assert pii not in t_anon, f"template_anon.pdf leaked {pii!r}"
+
+print("[REGRESSION OK] examples/bachelor, examples/master, and template/main.typ blind-review sys.inputs verified")
+PYEOF
+pass "regression:examples & template blind-review sys.inputs check"
+
 echo "=== 6. Negative Validation Suite ==="
 
 VALIDATION_CASES=(

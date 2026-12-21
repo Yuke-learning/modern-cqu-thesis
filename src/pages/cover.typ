@@ -221,22 +221,28 @@
 
   v(0.9fr)
 
+  let has-long-label = is-nonempty(info.assistant-supervisor) or is-nonempty(info.external-supervisor)
+  let lbl-w = if has-long-label { 7em } else { 5em }
+
   let rows = ()
-  rows += _cover-field-row("作者姓名：", anonymize-text(info.author, anon))
+  rows += _cover-field-row("作者姓名：", anonymize-text(info.author, anon), label-width: lbl-w)
   rows += _cover-field-row(
     "指导教师：",
     format-authors(info.supervisor, sep: "、", anonymous: anon),
+    label-width: lbl-w,
   )
   if is-nonempty(info.assistant-supervisor) {
     rows += _cover-field-row(
       "助理指导教师：",
       format-authors(info.assistant-supervisor, sep: "、", anonymous: anon),
+      label-width: lbl-w,
     )
   }
   if is-nonempty(info.external-supervisor) {
     rows += _cover-field-row(
       "校外指导教师：",
       anonymize-text(info.external-supervisor, anon),
+      label-width: lbl-w,
     )
   }
 

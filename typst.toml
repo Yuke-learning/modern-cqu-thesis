@@ -15,6 +15,7 @@ exclude = [
   ".github/**",
   "tests/**",
   "docs/**",
+  "examples/**",
   "scripts/**",
   "build/**",
   "*.pdf",

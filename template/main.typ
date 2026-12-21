@@ -1,14 +1,20 @@
 #import "@preview/modern-cqu-thesis:0.1.0": *
 
+#let _bool-input(key, default) = {
+  let val = sys.inputs.at(key, default: none)
+  if val == "true" { true } else if val == "false" { false } else { default }
+}
+
 #show: thesis.with(
   doctype: "master",
   category: "academic",
   discipline-category: "science",
-  twoside: true,
+  twoside: _bool-input("twoside", true),
+  anonymous: _bool-input("anonymous", false),
   font-set: sys.inputs.at("font-set", default: "auto"),
   info: (
-    title: "基于多尺度特征融合的工业视觉缺陷检测方法研究",
-    title-en: "Research on Industrial Visual Defect Detection Based on Multi-Scale Feature Fusion",
+    title: "基于多尺度特征融合的轻量级工业视觉表面缺陷检测方法研究",
+    title-en: "Research on Lightweight Industrial Visual Surface Defect Detection Based on Multi-Scale Feature Fusion",
     author: "张明",
     author-en: "Zhang Ming",
     student-id: "20230001",
