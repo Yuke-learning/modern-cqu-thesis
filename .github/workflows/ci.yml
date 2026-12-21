@@ -33,8 +33,11 @@ jobs:
             poppler-utils \
             texlive-lang-chinese \
             texlive-fonts-recommended \
+            fonts-texgyre \
+            fonts-dejavu-core \
             fonts-noto-cjk \
             fonts-liberation
+          fc-cache -f
           python3 -m pip install --no-cache-dir pillow
 
       - name: Cache @preview/cuti:0.4.0 package
