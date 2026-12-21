@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://github.com/Yuke-learning/modern-cqu-thesis">
-  <img src="https://raw.githubusercontent.com/Yuke-learning/modern-cqu-thesis/main/docs/images/banner.png" alt="modern-cqu-thesis — Modern Typst Thesis Template for Chongqing University" width="100%" />
+  <img src="https://raw.githubusercontent.com/Yuke-learning/modern-cqu-thesis/main/docs/images/banner-en.png" alt="modern-cqu-thesis — Modern Typst Thesis Template for Chongqing University" width="100%" />
 </a>
 
 # modern-cqu-thesis: Typst Thesis Template for Chongqing University
