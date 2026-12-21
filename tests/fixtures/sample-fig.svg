@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <title>Convergence Comparison Plot</title>
+  <rect x="0" y="0" width="640" height="360" fill="#ffffff"/>
+
+  <!-- Plot Area Frame -->
+  <rect x="80" y="36" width="510" height="260" fill="#fafafa" stroke="#333333" stroke-width="1.5"/>
+
+  <!-- Horizontal Grid Lines -->
+  <line x1="80" y1="88"  x2="590" y2="88"  stroke="#dcdcdc" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="80" y1="140" x2="590" y2="140" stroke="#dcdcdc" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="80" y1="192" x2="590" y2="192" stroke="#dcdcdc" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="80" y1="244" x2="590" y2="244" stroke="#dcdcdc" stroke-width="1" stroke-dasharray="4,4"/>
+
+  <!-- Vertical Grid Lines -->
+  <line x1="182" y1="36" x2="182" y2="296" stroke="#dcdcdc" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="284" y1="36" x2="284" y2="296" stroke="#dcdcdc" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="386" y1="36" x2="386" y2="296" stroke="#dcdcdc" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="488" y1="36" x2="488" y2="296" stroke="#dcdcdc" stroke-width="1" stroke-dasharray="4,4"/>
+
+  <!-- Baseline Method Curve -->
+  <polyline
+    fill="none"
+    stroke="#6c757d"
+    stroke-width="2.2"
+    stroke-dasharray="6,3"
+    points="80,265 182,215 284,175 386,150 488,136 590,128"/>
+  <circle cx="80"  cy="265" r="3.5" fill="#6c757d"/>
+  <circle cx="182" cy="215" r="3.5" fill="#6c757d"/>
+  <circle cx="284" cy="175" r="3.5" fill="#6c757d"/>
+  <circle cx="386" cy="150" r="3.5" fill="#6c757d"/>
+  <circle cx="488" cy="136" r="3.5" fill="#6c757d"/>
+  <circle cx="590" cy="128" r="3.5" fill="#6c757d"/>
+
+  <!-- Proposed Method Curve -->
+  <polyline
+    fill="none"
+    stroke="#1d4ed8"
+    stroke-width="2.6"
+    points="80,255 182,162 284,104 386,74 488,58 590,50"/>
+  <rect x="76"  y="251" width="8" height="8" fill="#1d4ed8"/>
+  <rect x="178" y="158" width="8" height="8" fill="#1d4ed8"/>
+  <rect x="280" y="100" width="8" height="8" fill="#1d4ed8"/>
+  <rect x="382" y="70"  width="8" height="8" fill="#1d4ed8"/>
+  <rect x="484" y="54"  width="8" height="8" fill="#1d4ed8"/>
+  <rect x="586" y="46"  width="8" height="8" fill="#1d4ed8"/>
+
+  <!-- Y-axis Ticks & Labels -->
+  <g font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#222222" text-anchor="end">
+    <text x="72" y="40">100%</text>
+    <text x="72" y="92">90%</text>
+    <text x="72" y="144">80%</text>
+    <text x="72" y="196">70%</text>
+    <text x="72" y="248">60%</text>
+    <text x="72" y="300">50%</text>
+  </g>
+
+  <!-- X-axis Ticks & Labels -->
+  <g font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#222222" text-anchor="middle">
+    <text x="80"  y="316">0</text>
+    <text x="182" y="316">20</text>
+    <text x="284" y="316">40</text>
+    <text x="386" y="316">60</text>
+    <text x="488" y="316">80</text>
+    <text x="590" y="316">100</text>
+    <text x="335" y="342" font-size="13" font-weight="bold">Iteration Step (k)</text>
+  </g>
+
+  <!-- Y-axis Title -->
+  <text x="24" y="166" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#222222" text-anchor="middle" transform="rotate(-90 24 166)">Accuracy (%)</text>
+
+  <!-- Legend Box -->
+  <rect x="415" y="210" width="160" height="66" rx="4" fill="#ffffff" stroke="#888888" stroke-width="1"/>
+  <line x1="428" y1="232" x2="462" y2="232" stroke="#1d4ed8" stroke-width="2.6"/>
+  <rect x="441" y="228" width="8" height="8" fill="#1d4ed8"/>
+  <text x="470" y="236" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#111111">Proposed</text>
+  <line x1="428" y1="256" x2="462" y2="256" stroke="#6c757d" stroke-width="2.2" stroke-dasharray="6,3"/>
+  <circle cx="445" cy="256" r="3.5" fill="#6c757d"/>
+  <text x="470" y="260" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#111111">Baseline</text>
+</svg>

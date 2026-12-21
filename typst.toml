@@ -1,0 +1,29 @@
+[package]
+name = "modern-cqu-thesis"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["Keyan Yu <@Yuke-learning>"]
+license = "MIT"
+description = "An unofficial modern Typst thesis template for Chongqing University (bachelor, master, and doctor)."
+compiler = "0.14.0"
+repository = "https://github.com/Yuke-learning/modern-cqu-thesis"
+categories = ["thesis"]
+disciplines = ["engineering", "computer-science", "mathematics", "literature"]
+keywords = ["Chongqing University", "CQU", "thesis", "dissertation", "重庆大学", "学位论文"]
+exclude = [
+  ".git/**",
+  ".github/**",
+  "tests/**",
+  "docs/**",
+  "scripts/**",
+  "build/**",
+  "*.pdf",
+  "CHANGELOG.md",
+  "CONTRIBUTING.md",
+  "README-en.md",
+]
+
+[template]
+path = "template"
+entrypoint = "main.typ"
+thumbnail = "thumbnail.png"

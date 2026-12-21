@@ -1,0 +1,19 @@
+# Build artifacts & rendered outputs
+build/
+*.pdf
+*.png
+!assets/cqu-emblem.png
+!thumbnail.png
+!docs/images/*.png
+!docs/references/**/*.pdf
+
+# Typst & editor caches
+.typst/
+__pycache__/
+*.pyc
+.DS_Store
+*.swp
+*.swo
+*~
+tests/output/
+tmp/

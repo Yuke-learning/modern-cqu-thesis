@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Matrix Tests, Preflight & Visual Render
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Typst 0.15.1
+        uses: typst-community/setup-typst@v4
+        with:
+          typst-version: "0.15.1"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system fonts & poppler-utils
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            poppler-utils \
+            texlive-lang-chinese \
+            texlive-fonts-recommended \
+            fonts-noto-cjk \
+            fonts-liberation
+          python3 -m pip install --no-cache-dir pillow
+
+      - name: Cache @preview/cuti:0.4.0 package
+        id: cache-cuti
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/typst/packages/preview/cuti/0.4.0
+          key: typst-preview-cuti-0.4.0
+
+      - name: Pre-fetch @preview/cuti:0.4.0 if not cached
+        if: steps.cache-cuti.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.cache/typst/packages/preview/cuti/0.4.0
+          curl -fsSL https://packages.typst.org/preview/cuti-0.4.0.tar.gz \
+            | tar -xz -C ~/.cache/typst/packages/preview/cuti/0.4.0
+
+      - name: Verify environment
+        run: |
+          typst --version
+          pdftotext -v || true
+          ls -la ~/.cache/typst/packages/preview/cuti/0.4.0
+
+      - name: Run full test matrix, stress & validation suite
+        run: bash tests/run_tests.sh
+
+      - name: Run Typst Universe preflight check
+        run: python3 scripts/preflight.py
+
+      - name: Export page PNGs & run blank-page audit
+        run: python3 scripts/render_pages.py
+
+      - name: Upload rendered page artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-pages
+          path: |
+            thumbnail.png
+            build/rendered/**/*.png
+            build/rendered/*.md
+            build/rendered/*.json
+            tests/output/**/*.png
+          if-no-files-found: ignore
+          retention-days: 7
