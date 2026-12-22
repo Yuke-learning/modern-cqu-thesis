@@ -49,19 +49,19 @@ An **unofficial**, clean-room [Typst](https://typst.app/) thesis and dissertatio
 ### 1. Covers, Blind Review & English Title Page
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Yuke-learning/modern-cqu-thesis/main/docs/images/preview-covers.png" alt="Bachelor Cover, Doctoral Blind-Review Cover, and Engineering G4 English Title Page" width="100%" />
+  <img src="https://raw.githubusercontent.com/Yuke-learning/modern-cqu-thesis/main/docs/images/preview-covers-en.png" alt="Bachelor Cover, Doctoral Blind-Review Cover, and Engineering G4 English Title Page" width="100%" />
 </p>
 
 ### 2. Science Bilingual Figures & Humanities Body Typography
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Yuke-learning/modern-cqu-thesis/main/docs/images/preview-interior.png" alt="Science Bilingual Figure, Equation, Three-Line Table and Humanities Headings with Circled Footnotes" width="100%" />
+  <img src="https://raw.githubusercontent.com/Yuke-learning/modern-cqu-thesis/main/docs/images/preview-interior-en.png" alt="Science Bilingual Figure, Equation, Three-Line Table and Humanities Headings with Circled Footnotes" width="100%" />
 </p>
 
-### 3. 2023 MIS Declaration, 3-Level TOC & GB/T 7714-2015 Bibliography
+### 3. English Abstract, 3-Level TOC & GB/T 7714-2015 Bibliography
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Yuke-learning/modern-cqu-thesis/main/docs/images/preview-modes.png" alt="2023 MIS Declaration, 3-Level Table of Contents, and GB/T 7714-2015 Bibliography" width="100%" />
+  <img src="https://raw.githubusercontent.com/Yuke-learning/modern-cqu-thesis/main/docs/images/preview-modes-en.png" alt="English Abstract, 3-Level Table of Contents, and GB/T 7714-2015 Bibliography" width="100%" />
 </p>
 
 ---
